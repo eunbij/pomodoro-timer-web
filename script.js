@@ -45,6 +45,16 @@ resetBtn.onclick = resetTimer;
 
 render();
 
+// 현재 시간 표시
+const clockEl = document.querySelector('.clock');
+
+function renderClock() {
+  clockEl.textContent = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+}
+
+renderClock();
+setInterval(renderClock, 1000);
+
 // 다른 탭에서 설정이 바뀌면 즉시 반영
 window.addEventListener('storage', (e) => {
   if (e.key === STORAGE_KEY) resetTimer();
